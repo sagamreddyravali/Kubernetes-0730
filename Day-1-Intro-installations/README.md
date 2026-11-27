@@ -213,6 +213,8 @@ aws eks update-kubeconfig \
   --name my-eks-cluster \
   --region us-east-1
 ```
+Check EKS cluster
+eksctl get cluster --region us-east-1
 
 #### To delete the EKS cluster
 
