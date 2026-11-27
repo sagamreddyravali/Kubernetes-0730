@@ -192,10 +192,13 @@ eksctl create cluster --name cluster-name  \
 
 **Example:**
 
-```bash
-eksctl create cluster --name test \
+eksctl create cluster \
+  --name my-eks-cluster \
   --region us-east-1 \
-  --node-type t2.medium
+  --node-type t3.medium \
+  --nodes-min 2 \
+  --nodes-max 2 \
+  --zones us-east-1a,us-east-1b
 ```
 
 #### After creating cluster — update kubeconfig
@@ -205,6 +208,10 @@ aws eks update-kubeconfig --region <region> --name <cluster name>
 
 # Example:
 aws eks update-kubeconfig --region ap-south-1 --name naresh
+or
+aws eks update-kubeconfig \
+  --name my-eks-cluster \
+  --region us-east-1
 ```
 
 #### To delete the EKS cluster
